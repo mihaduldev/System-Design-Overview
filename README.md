@@ -358,3 +358,38 @@ Self-contained tokens that carry claims (user ID, roles, permissions). The serve
 
 **Gotcha:** JWTs are NOT encrypted by default. Anyone can decode and read the claims. Dont put sensitive data in them. They're only signed (proving they havent been tampered with).
 
+### API Security Basics
+- Always use HTTPS (Kestrel handles this)
+- Validate and sanitize ALL input (FluentValidation, `[ApiController]` auto-validation)
+- Use parameterized queries (EF Core does this by default, but watch for raw SQL)
+- Rate limit your APIs (built-in middleware in ASP.NET Core 7+)
+- Implement CORS properly (dont just allow `*` in production)
+- Use API keys for service-to-service, JWTs for user-facing
+- Log authentication failures (Azure Application Insights)
+- Never expose stack traces in production (`app.UseExceptionHandler()`)
+
+### Encryption at Rest and in Transit
+- **In transit:** TLS/HTTPS for all communications (Kestrel, Azure App Gateway)
+- **At rest:** SQL Server Transparent Data Encryption (TDE), Azure Storage encryption, Cosmos DB encryption. All enabled by default in Azure managed services.
+- **Application-level encryption:** use `System.Security.Cryptography` for encrypting specific fields (PII, credit cards). Consider Azure Key Vault for key management.
+
+### Zero Trust Architecture
+"Never trust, always verify." Even internal service-to-service calls should be authenticated and authorized. No more "its behind the firewall so its safe." In .NET: mutual TLS (mTLS) between services, service mesh (Istio/Linkerd), Azure Private Endpoints, managed identities for Azure resource access.
+
+---
+
+## 📊 Observability & Monitoring
+
+You cant fix what you cant see. Three pillars: **logs**, **metrics**, and **traces**. Without them, your flying blind.
+
+### The Three Pillars
+
+**Logs** — what happened? Individual event records with timestamps.
+- In .NET: `ILogger<T>` + Serilog or NLog. Structured logging is key — use `_logger.LogInformation("Order {OrderId} created by {UserId}", orderId, userId)` not string concatenation. Ship to Azure Application Insights, Seq, Elasticsearch, or Datadog.
+
+**Metrics** — how much? Numerical measurements over time. Request rate, error rate, latency percentiles, CPU usage, queue depth.
+- In .NET: `System.Diagnostics.Metrics` (built-in since .NET 8), OpenTelemetry .NET SDK, Prometheus via `prometheus-net`. Key metrics to track: request rate, error rate, p50/p95/p99 latency, saturation (CPU, memory, connections).
+
+**Traces** — how did it flow? Following a single request across multiple services.
+- In .NET: `System.Diagnostics.Activity` (the underlying primitive), OpenTelemetry SDK for instrumentation, Jaeger or Zipkin for visualization, Azure Application Insights for managed solution, .NET Aspire dashboard for local dev.
+
