@@ -856,7 +856,20 @@ Changing a live system without breaking it — some of the hardest problems in e
 
 ## 💻 C# Implementations
 
-All code is written in **C# targeting .NET 8+**. Each file has detailed XML docs explaining the algorithm, its tradeoffs, when to use it, and how it maps to real .NET tools and libraries. You can actually run these — they all have demo methods.
+All code is written in **C# targeting .NET 8+** with a proper solution file. Each file has detailed XML docs explaining the algorithm, tradeoffs, and .NET ecosystem usage. Every algorithm includes a runnable demo.
+
+### Quick Start
+
+```bash
+# Clone and run
+git clone https://github.com/yourusername/System-Design-Overview.git
+cd System-Design-Overview
+dotnet run --project implementations/csharp
+
+# Or open SystemDesign.sln in Visual Studio / Rider / VS Code
+```
+
+The interactive menu lets you run any algorithm demo individually or all at once.
 
 ### Consistent Hashing
 
