@@ -798,3 +798,53 @@ Practical tips for making .NET apps fast in production. Remember: measure first,
 
 ### Caching Performance Tips
 - **L1 + L2 cache pattern.** `IMemoryCache` (L1, in-process, fastest) + Redis (L2, distributed, still fast). Check L1 first, then L2, then database. Reduces Redis roundtrips for hot data.
+- **Cache serialization matters.** If your caching complex objects in Redis, the serialization/deserialization cost adds up. Consider MessagePack or protobuf instead of JSON for cached values.
+
+---
+
+## 🧪 Testing Distributed Systems
+
+Unit tests alone wont cut it for distributed systems. Here's a practical testing strategy that actually catches production bugs.
+
+### Testing Pyramid for Distributed Systems
+
+**Unit Tests** — test individual components in isolation. Mock external dependencies. Fast, cheap, run thousands of them. Use xUnit + Moq/NSubstitute in .NET.
+
+**Integration Tests** — test components talking to real dependencies (real database, real Redis). Use `WebApplicationFactory<T>` for in-memory ASP.NET Core server, Testcontainers for spinning up real Docker instances of SQL Server/Redis/RabbitMQ.
+
+**Contract Tests** — verify that service A's expectations about service B's API match reality. Prevents "it works on my machine" across services. Use Pact in .NET.
+
+**End-to-End Tests** — test the full flow across all services. Expensive, slow, flaky. Keep these to a minimum — only for critical user journeys (signup, checkout, payment).
+
+### Chaos Engineering
+Deliberately break things in production (or staging) to find weaknesses before they find you. Netflix pioneered this with Chaos Monkey.
+
+**In .NET:**
+- Kill random service instances and verify the system recovers
+- Add artificial latency to downstream calls (Polly's `LatencyStrategy`)
+- Simulate network partitions
+- Fill up disk space, exhaust connection pools
+- Azure Chaos Studio is a managed chaos engineering service
+
+### Testing Tips
+- **Testcontainers is amazing.** Spin up real SQL Server, Redis, RabbitMQ in Docker for integration tests. No more "works on my machine" or maintaining shared test databases.
+- **Dont mock everything.** Mocking the database gives you false confidence. Integration tests with a real DB catch schema mismatches, missing indexes, and incorrect SQL.
+- **Test failure scenarios specifically.** What happens when the database is down? When Redis is unreachable? When the message broker rejects a publish? These are the scenarios that cause production incidents.
+
+---
+
+## 🔄 Migration Strategies
+
+Changing a live system without breaking it — some of the hardest problems in engineering. These strategies minimize risk.
+
+### Database Migrations
+- **EF Core Migrations** — `dotnet ef migrations add` creates migration files. Apply with `dotnet ef database update`. For production: generate SQL scripts with `dotnet ef migrations script` and review before applying. Never run `dotnet ef database update` directly in production.
+- **Zero-downtime schema changes** — add new column (nullable), deploy code that writes to both old and new, backfill old data, deploy code that reads from new, drop old column. Never rename or remove columns in a single step.
+- **Expand and Contract pattern** — expand the schema (add new), migrate data, contract the schema (remove old). Three deployments minimum for breaking schema changes.
+
+### Service Migrations
+- **Strangler Fig** (covered in patterns) — gradually migrate from old to new behind a routing layer.
+- **Parallel Run** — run old and new systems simultaneously, compare results. When the new system produces the same results, switch over. Good for critical systems (payments, financial calculations).
+- **Feature Flags** — gate new functionality behind flags. Roll out to 1% → 10% → 50% → 100%. Roll back by flipping the flag. In .NET: `Microsoft.FeatureManagement`.
+
+### Data Migrations
