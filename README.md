@@ -80,3 +80,21 @@ I built this because most system design resources use Java/Python examples and h
 ---
 
 ## ⚙️ Core Concepts
+
+The building blocks. Everything else in system design builds on top of these — skip them and you'll struggle with the rest.
+
+### Scalability
+Basically — can your system handle more users without falling over? There are two ways to scale:
+- **Vertical scaling:** throw a bigger machine at it (more CPU, more RAM). Simple but theres a ceiling.
+- **Horizontal scaling:** add more machines and spread the load. More complex but basically unlimited.
+
+In .NET land, this means keeping your ASP.NET Core services stateless so you can just spin up more instances behind a load balancer. If you need shared state, use `IDistributedCache` with Redis instead of sticking stuff in memory.
+
+- [Deep dive: Scalability](https://algomaster.io/learn/system-design/scalability)
+- **In .NET:** ASP.NET Core is stateless by default (which is great). Use `IDistributedCache` for shared state, Azure Service Bus for decoupling, Kubernetes HPA for auto-scaling your containers.
+
+### Availability
+How much of the time is your system actually working? We measure this in "nines" — 99.9% (three nines) sounds great until you realize thats still like 8.7 hours of downtime a year. For somthing like a payment system, even that might be too much.
+
+- [Deep dive: Availability](https://algomaster.io/learn/system-design/availability)
+- **In .NET:** Health checks via `Microsoft.Extensions.Diagnostics.HealthChecks` (the `/health` endpoint pattern), Azure Traffic Manager for geo-redundant failover, Polly for retry and circuit breaker patterns. If your building anything serious, you want all three.
