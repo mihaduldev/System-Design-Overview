@@ -1023,3 +1023,33 @@ Real architectures from companies operating at massive scale. Each case study ma
 
 ### Essential .NET Libraries
 These are the libraries you'll actually use when building distributed systems in .NET:
+
+| Library | What its for |
+|---------|-------------|
+| **YARP** | Reverse proxy / API gateway. Microsofts own, stupidly fast. |
+| **Polly** | Resilience — retry, circuit breaker, timeout, fallback. Non-negotiable for microservices. |
+| **MassTransit** | Message bus abstraction over RabbitMQ, Azure Service Bus, Kafka. Saves you so much boilerplate. |
+| **StackExchange.Redis** | Redis client. Used by like everyone in the .NET ecosystem. |
+| **OpenTelemetry .NET** | Distributed tracing, metrics, logging. The standard going forward. |
+| **EF Core** | ORM. Supports SQL Server, PostgreSQL, Cosmos DB, SQLite. You know this one. |
+| **SignalR** | Real-time WebSocket communication. Built into ASP.NET Core. |
+| **MediatR** | In-process mediator, commonly used for CQRS. Lightweight and simple. |
+| **.NET Aspire** | Cloud-native orchestration, service defaults, local dev dashboard. The new hotness. |
+| **Wolverine** | Next-gen messaging + mediator. Think MassTransit meets MediatR. Worth watching. |
+| **Hangfire** | Background job processing. Dashbord included. |
+| **FluentValidation** | Request validation. Way better than data annotations for complex rules. |
+| **Testcontainers** | Spin up real Docker containers (SQL, Redis, RabbitMQ) for integration tests. Game changer. |
+| **BenchmarkDotNet** | Micro-benchmarking framework. For when you need to know exactly how fast something is. |
+| **Serilog** | Structured logging. Sinks for everything (console, file, Seq, Elasticsearch, App Insights). |
+| **Mapster or AutoMapper** | Object mapping. Mapster is newer and faster. AutoMapper is more established. |
+| **Refit** | Type-safe REST client. Define an interface, Refit generates the implementation. Cleaner than raw HttpClient. |
+
+### YouTube Channels
+- [Nick Chapsas](https://www.youtube.com/@nickchapsas) — .NET deep dives, performance stuff. Probably the best .NET YouTuber right now.
+- [Raw Coding](https://www.youtube.com/@RawCoding) — ASP.NET Core internals, authentication deep dives
+- [Milan Jovanovic](https://www.youtube.com/@MilanJovanovicTech) — Clean Architecture, DDD, CQRS in .NET. Very practical.
+- [ByteByteGo](https://www.youtube.com/@ByteByteGo) — system design with great visuals. Not .NET specific but the concepts apply.
+- [CodeOpinion](https://www.youtube.com/@CodeOpinion) — distributed systems, messaging, architecture. Focuses on .NET examples.
+- [dotnet](https://www.youtube.com/@dotnet) — official Microsoft channel. Standup recordings, .NET Conf, etc.
+- [Gaurav Sen](https://www.youtube.com/@gkcs) — system design fundamentals. Great for interview prep.
+- [System Design Interview](https://www.youtube.com/@SystemDesignInterview) — exactly what it sounds like
