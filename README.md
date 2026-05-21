@@ -98,3 +98,23 @@ How much of the time is your system actually working? We measure this in "nines"
 
 - [Deep dive: Availability](https://algomaster.io/learn/system-design/availability)
 - **In .NET:** Health checks via `Microsoft.Extensions.Diagnostics.HealthChecks` (the `/health` endpoint pattern), Azure Traffic Manager for geo-redundant failover, Polly for retry and circuit breaker patterns. If your building anything serious, you want all three.
+
+### Reliability
+Slightly different from availability. A system is reliable if it does the right thing even when stuff goes wrong — hardware fails, a deploy goes bad, someone fat-fingers a config. Its not just about being "up", its about being *correct* under failure.
+
+- [Deep dive: Reliability](https://algomaster.io/learn/system-design/reliability)
+- **In .NET:** Polly retry + circuit-breaker policies, idempotent message handlers with MassTransit or NServiceBus, transactional outbox pattern in EF Core. The outbox pattern especially — if your doing async messaging and not using it, your probably losing messages and dont know it yet.
+
+### Single Point of Failure (SPOF)
+Any component where if it dies, your whole system goes down. Classic ones in .NET apps:
+- Single SQL Server instance → fix with Always On Availability Groups
+- Single Redis node → fix with Redis Sentinel or Azure Cache clustering
+- Single API gateway → fix with multiple YARP instances behind Azure Load Balancer
+
+The whole point of system design is basically eliminating these one by one.
+
+- [Deep dive: SPOF](https://algomaster.io/learn/system-design/single-point-of-failure-spof)
+
+### Latency vs Throughput vs Bandwidth
+People mix these up all the time so lets be clear:
+- **Latency:** how long ONE request takes (eg. 50ms for your API to respond)
