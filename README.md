@@ -393,3 +393,18 @@ You cant fix what you cant see. Three pillars: **logs**, **metrics**, and **trac
 **Traces** — how did it flow? Following a single request across multiple services.
 - In .NET: `System.Diagnostics.Activity` (the underlying primitive), OpenTelemetry SDK for instrumentation, Jaeger or Zipkin for visualization, Azure Application Insights for managed solution, .NET Aspire dashboard for local dev.
 
+### The Four Golden Signals (from Google SRE)
+1. **Latency** — how long requests take (track p50, p95, p99, not averages)
+2. **Traffic** — how many requests per second
+3. **Errors** — what percentage of requests are failing (5xx rate)
+4. **Saturation** — how "full" your system is (CPU, memory, disk, connection pools)
+
+If you only monitor four things, monitor these. Everything else is secondary.
+
+### Health Checks in .NET
+```
+// In your Program.cs
+builder.Services.AddHealthChecks()
+    .AddSqlServer(connectionString)        // checks DB connectivity
+    .AddRedis(redisConnectionString)        // checks Redis
+    .AddAzureServiceBusTopic(sbConn, topic) // checks message broker
