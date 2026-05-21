@@ -1153,3 +1153,23 @@ Availability    Annual Downtime     Monthly Downtime
 99.95%          4.38 hours          21.92 minutes
 99.99%          52.60 minutes       4.38 minutes
 99.999%         5.26 minutes        26.30 seconds
+```
+
+### Common .NET Port Numbers
+```
+80   — HTTP
+443  — HTTPS
+1433 — SQL Server
+5432 — PostgreSQL
+6379 — Redis
+5672 — RabbitMQ (AMQP)
+15672 — RabbitMQ Management UI
+9092 — Apache Kafka
+8080 — Common alternative HTTP
+5000 — ASP.NET Core default (HTTP)
+5001 — ASP.NET Core default (HTTPS)
+```
+
+---
+
+## License
