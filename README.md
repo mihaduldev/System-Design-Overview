@@ -648,3 +648,23 @@ Mistakes I've seen (and made) in production. Learn from other people's pain — 
 
 ### Messaging Anti-Patterns
 
+**Fire and Forget** — publishing messages without confirming delivery. Messages silently get lost. Fix: use publisher confirms (RabbitMQ) or durable messaging with the outbox pattern.
+
+**No Dead Letter Queue** — failed messages just disappear. You have no idea why processing is failing. Fix: always configure DLQs and monitor them.
+
+**Huge Messages** — putting entire file contents or large payloads in messages. Bloats the queue, slow to serialize/deserialize. Fix: put the data in blob storage, put a reference (URL/ID) in the message. This is called the "claim check" pattern.
+
+---
+
+## 🗺️ .NET Architecture Decision Guide
+
+Opinionated decision trees for the most common "what should I use?" questions. Every situation is different, but these are solid defaults.
+
+### When to Use What Database
+
+```
+Need ACID + complex queries + relationships?
+  → SQL Server or PostgreSQL with EF Core
+
+Need document storage with flexible schema?
+  → Azure Cosmos DB (or MongoDB)
