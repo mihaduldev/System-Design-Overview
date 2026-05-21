@@ -493,3 +493,28 @@ No "right answer" exists in system design — only tradeoffs you can articulate.
 │ Main memory (RAM) reference ........... 100 ns               │
 │ SSD random read ....................... 150 μs (~150,000 ns)  │
 │ HDD random read ....................... 10 ms                 │
+│ Send 1KB over 1 Gbps network ......... 10 μs                 │
+│ Read 1 MB sequentially from RAM ....... 250 μs               │
+│ Read 1 MB sequentially from SSD ....... 1 ms                 │
+│ Read 1 MB sequentially from HDD ....... 20 ms                │
+│ Round trip within same datacenter ..... 0.5 ms               │
+│ Round trip US East → US West .......... 40 ms                │
+│ Round trip US → Europe ................ 80 ms                 │
+│ Round trip US → Australia ............. 180 ms               │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│                    STORAGE MATH                              │
+├──────────────────────────────────────────────────────────────┤
+│ 1 char (ASCII) = 1 byte                                     │
+│ 1 char (Unicode) = 2-4 bytes                                │
+│ Average tweet/message = ~200 bytes                           │
+│ Average URL = ~100 bytes                                     │
+│ Average photo (compressed) = ~200 KB                         │
+│ Average short video clip = ~5 MB                             │
+│ Average user profile row = ~1 KB                             │
+│                                                              │
+│ 1 KB = 1,000 bytes (use 10^3 for quick math)                │
+│ 1 MB = 1,000 KB = 10^6 bytes                                │
+│ 1 GB = 1,000 MB = 10^9 bytes                                │
+│ 1 TB = 1,000 GB = 10^12 bytes                               │
