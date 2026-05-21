@@ -998,3 +998,28 @@ Real architectures from companies operating at massive scale. Each case study ma
 ### How Stripe Processes Payments
 - Idempotency keys on every request (prevents double charges)
 - Request lifecycle: validate → authorize → capture → settle
+- Every state change is an event stored in an event log (event sourcing-ish)
+- Strong consistency for financial operations (cant have eventual consistency for money)
+- API versioning from day 1 (old versions supported for years)
+- **Lesson:** idempotency is not optional for payments, event sourcing makes audit trails easy, API versioning must be a first-class concern
+
+---
+
+## 🧰 .NET-Specific Resources
+
+### Courses
+- [System Design Fundamentals](https://algomaster.io/learn/system-design/course-introduction) — good general overview
+- [System Design Interviews](https://algomaster.io/learn/system-design-interviews/introduction) — interview focused
+- [.NET Aspire docs](https://learn.microsoft.com/en-us/dotnet/aspire/) — Microsofts opinionated stack for cloud-native .NET. Worth learning if your doing microservices.
+- [Microsoft Learn: Architect Modern Apps](https://learn.microsoft.com/en-us/dotnet/architecture/) — free ebooks on microservices, cloud-native, CQRS patterns. Surprisingly good for free content.
+
+### Books
+- [Designing Data-Intensive Applications](https://www.amazon.in/dp/9352135245) — the bible. Seriously just read this book. Every chapter is relevant.
+- [.NET Microservices: Architecture for Containerized .NET Applications](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/) — free ebook from Microsoft. The eShop reference architecture.
+- [Building Event-Driven Microservices](https://www.oreilly.com/library/view/building-event-driven-microservices/9781492057888/) — essential if your doing event sourcing or CQRS
+- [Software Architecture: The Hard Parts](https://www.oreilly.com/library/view/software-architecture-the/9781492086888/) — when to break apart a monolith, trade-off analysis. Really practical.
+- [Building Microservices (Sam Newman)](https://www.oreilly.com/library/view/building-microservices-2nd/9781492034018/) — the classic. Second edition covers modern patterns.
+- [Release It! (Michael Nygard)](https://pragprog.com/titles/mnee2/release-it-second-edition/) — patterns for production systems. Stability patterns, capacity planning. Changed how I think about building software.
+
+### Essential .NET Libraries
+These are the libraries you'll actually use when building distributed systems in .NET:
