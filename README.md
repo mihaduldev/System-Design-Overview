@@ -233,3 +233,28 @@ The single biggest performance win in most .NET apps. But stale data bugs are in
 - [Caching Strategies](https://algomaster.io/learn/system-design/caching-strategies) — **Cache-Aside** (most common in .NET, check cache first, miss → load from DB → store in cache). **Write-Through** (write to cache AND DB at the same time). **Write-Behind** (write to cache, async flush to DB — risky but fast). **Read-Through** (cache itself fetches from DB on miss).
 - [Cache Eviction](https://blog.algomaster.io/p/7-cache-eviction-strategies) — LRU (least recently used, default for `IMemoryCache`), LFU (least frequently used), TTL (time based expiry). In .NET: `MemoryCacheEntryOptions` gives you `AbsoluteExpiration`, `SlidingExpiration`, and `Size` limits. Always set a TTL — unbounded caches will eventually eat all your memory.
 - [Distributed Caching](https://blog.algomaster.io/p/distributed-caching) — when your app runs on multiple servers, in-memory cache on each one gets out of sync. Thats when you need Redis (`StackExchange.Redis`) or SQL-backed cache (`Microsoft.Extensions.Caching.SqlServer`). Azure Cache for Redis gives you managed Redis with clustering.
+- [CDN](https://algomaster.io/learn/system-design/content-delivery-network-cdn) — caches static content (images, JS, CSS) at edge locations worldwide. In .NET: Azure CDN or Azure Front Door. Set cache headers in ASP.NET Core with `[ResponseCache(Duration = 3600)]`.
+- **Cache Stampede / Thundering Herd** — when a popular cache key expires, hundreds of requests simultaneously hit the database trying to repopulate it. Fixes: use lock-based refresh (only one request rebuilds the cache, others wait), or set a "soft TTL" where the cache is refreshed in the background before actual expiry. In .NET, use `SemaphoreSlim` or Redis distributed lock for this.
+- **Cache Invalidation** — Phil Karlton famously said "there are only two hard things in computer science: cache invalidation and naming things." He was right. Event-driven invalidation (publish a message when data changes) is better than TTL-only. In .NET: use MassTransit to publish a `CacheInvalidated` event when entities change.
+
+---
+
+## 🔄 Asynchronous Communication
+
+If your building microservices without a message bus, your basically building a distributed monolith. Async patterns decouple services and make them resilient.
+
+- [Pub/Sub](https://algomaster.io/learn/system-design/pub-sub) — publishers send messages to a topic, multiple subscribers recieve them independently. In .NET: Azure Service Bus Topics, RabbitMQ with MassTransit, Kafka with Confluent's .NET client, or Redis Pub/Sub for simpler use cases.
+- [Message Queues](https://algomaster.io/learn/system-design/message-queues) — point-to-point, each message consumed by exactly one consumer. In .NET: Azure Service Bus Queues, RabbitMQ, Amazon SQS. Use MassTransit or NServiceBus as abstractions — they handle retry, dead-letter, serialization and a ton of other stuff you dont want to write yourself.
+- [Change Data Capture (CDC)](https://algomaster.io/learn/system-design/change-data-capture-cdc) — capture row-level DB changes and publish them as events. In .NET: Debezium (via Kafka Connect) for SQL Server CDC events, EF Core interceptors for publishing domain events on SaveChanges. SQL Server has built-in CDC support which is handy.
+- **Dead Letter Queues (DLQ)** — where messages go when they fail processing after all retries are exhausted. ALWAYS set up dead letter queues. Without them, failed messages just vanish and you have no idea what went wrong. In .NET: MassTransit configures DLQs automatically. Azure Service Bus has built-in dead-letter support. Monitor your DLQ — if messages are piling up, somethings broken.
+- **Exactly-Once vs At-Least-Once vs At-Most-Once** — the three message delivery guarantees. At-most-once (fire and forget, might lose messages). At-least-once (guarantees delivery but might duplicate — most common, use idempotency to handle dupes). Exactly-once (theoretically impossible across network boundaries, but Kafka gets close with transactions). In practice, design for at-least-once + idempotency.
+- **Backpressure** — what happens when your consumer cant keep up with the producer? Without backpressure, messages pile up, memory fills, things crash. Solutions: bounded queues (reject new messages when full), rate limiting on producers, auto-scaling consumers. In .NET: `System.Threading.Channels` has `BoundedChannelOptions` for in-process backpressure.
+
+---
+
+## 🧩 Distributed Systems and Microservices
+
+The genuinely hard part of software engineering. Make sure you actually need microservices before going down this path — the complexity is real.
+
+- [Heartbeats](https://blog.algomaster.io/p/heartbeats-in-distributed-systems) — periodic "I'm alive" signals between services. In .NET: ASP.NET Core health checks (`/health` endpoint), Kubernetes liveness/readiness probes, Azure App Service health monitoring.
+- [Service Discovery](https://blog.algomaster.io/p/service-discovery-in-distributed-systems) — how services find eachother without hardcoded URLs. In .NET: Kubernetes DNS, Azure Service Fabric naming service, Consul via Steeltoe, or `Microsoft.Extensions.ServiceDiscovery` in .NET Aspire (this one is really nice for local dev).
