@@ -778,3 +778,23 @@ You dont need to implement these from scratch, but knowing what they are, when t
 
 Practical tips for making .NET apps fast in production. Remember: measure first, optimize second.
 
+### The Golden Rule
+**Measure first, optimize second.** Dont guess where the bottleneck is. Use BenchmarkDotNet for micro-benchmarks, `dotnet-trace` and `dotnet-counters` for runtime analysis, and Application Insights for production profiling.
+
+### ASP.NET Core Performance Tips
+- Use **async/await everywhere** for I/O operations. A synchronous DB call blocks the thread pool thread. In ASP.NET Core, a blocked thread means one less request you can handle concurrently.
+- **Minimize allocations.** Use `Span<T>`, `ReadOnlySpan<T>`, `ArrayPool<T>.Shared`, and `string.Create()` for hot paths. The GC is good but not free. Every allocation creates work for the garbage collector.
+- **Use `System.Text.Json`** instead of Newtonsoft.Json for serialization. Its faster and allocates less. Source generators (`[JsonSerializable]`) make it even faster by avoiding reflection.
+- **Connection pooling.** ADO.NET pools database connections by default. `HttpClient` pools HTTP connections. Dont create new instances per request — use `IHttpClientFactory` and DI-injected `DbContext`.
+- **Response compression.** Enable gzip/brotli compression middleware for API responses. Saves bandwidth, especially for JSON payloads. `builder.Services.AddResponseCompression()`.
+- **Output caching.** New in .NET 7. Caches entire HTTP responses server-side. Way more efficient than re-executing the handler for every request. `[OutputCache(Duration = 60)]`.
+
+### Database Performance Tips
+- **Use `.AsNoTracking()`** for read-only EF Core queries. Change tracking adds overhead you dont need for queries that wont update data.
+- **Project only needed columns.** `.Select(u => new { u.Id, u.Name })` instead of loading entire entities. Less data transferred, less memory, faster queries.
+- **Batch operations.** EF Core 7+ supports `ExecuteUpdateAsync()` and `ExecuteDeleteAsync()` for bulk operations without loading entities into memory.
+- **Use compiled queries** for hot paths that execute the same query repeatedly. `EF.CompileAsyncQuery(...)` eliminates query compilation overhead.
+- **Check your query plans.** Just because EF Core generates SQL doesnt mean its good SQL. Use SQL Server Management Studio or `EXPLAIN ANALYZE` in PostgreSQL to check.
+
+### Caching Performance Tips
+- **L1 + L2 cache pattern.** `IMemoryCache` (L1, in-process, fastest) + Redis (L2, distributed, still fast). Check L1 first, then L2, then database. Reduces Redis roundtrips for hot data.
