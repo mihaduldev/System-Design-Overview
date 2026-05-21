@@ -20,3 +20,63 @@ I built this because most system design resources use Java/Python examples and h
 
 > If your new to System Design, start here: [System Design was HARD until I Learned these 30 Concepts](https://blog.algomaster.io/p/30-system-design-concepts). Trust me it makes everything click.
 
+---
+
+## Whats Inside
+
+<details>
+<summary><b>Fundamentals</b> — the concepts every .NET developer must know</summary>
+
+- [Core Concepts](#%EF%B8%8F-core-concepts) — scalability, availability, CAP theorem, consistency
+- [Networking Fundamentals](#-networking-fundamentals) — DNS, HTTP, TCP/UDP, load balancing
+- [API Fundamentals](#-api-fundamentals) — REST, GraphQL, versioning, rate limiting
+- [Database Fundamentals](#%EF%B8%8F-database-fundamentals) — SQL vs NoSQL, indexing, sharding, replication
+- [Caching Fundamentals](#-caching-fundamentals) — strategies, eviction, CDN, distributed caching
+</details>
+
+<details>
+<summary><b>Architecture & Patterns</b> — how to structure distributed .NET systems</summary>
+
+- [Asynchronous Communication](#-asynchronous-communication) — pub/sub, queues, CDC, backpressure
+- [Distributed Systems & Microservices](#-distributed-systems-and-microservices) — service discovery, consensus, tracing
+- [Architectural Patterns](#%EF%B8%8F-architectural-patterns) — microservices, CQRS, event sourcing, hexagonal
+- [Design Patterns for Distributed Systems](#-design-patterns-for-distributed-systems) — saga, outbox, bulkhead, sidecar
+</details>
+
+<details>
+<summary><b>Production Engineering</b> — building, shipping, and running .NET systems</summary>
+
+- [Security Fundamentals](#-security-fundamentals) — auth, JWT, OAuth, encryption, zero trust
+- [Observability & Monitoring](#-observability--monitoring) — logs, metrics, traces, golden signals
+- [DevOps & Deployment Patterns](#-devops--deployment-patterns) — blue-green, canary, feature flags, IaC
+- [Performance & Optimization](#-performance--optimization) — ASP.NET Core, EF Core, caching tips
+- [Testing Distributed Systems](#-testing-distributed-systems) — integration testing, chaos engineering
+- [Migration Strategies](#-migration-strategies) — zero-downtime migrations, strangler fig, CDC
+</details>
+
+<details>
+<summary><b>Interview Preparation</b> — ace the system design interview</summary>
+
+- [System Design Tradeoffs](#%EF%B8%8F-system-design-tradeoffs) — the tradeoffs interviewers want to hear
+- [Back-of-Envelope Estimation](#-back-of-envelope-estimation) — latency numbers, storage math, quick tricks
+- [Interview Tips & Tricks](#-system-design-interview-tips--tricks) — framework, tips, common mistakes
+- [Common Mistakes & Anti-Patterns](#-common-mistakes--anti-patterns) — what NOT to do
+- [.NET Architecture Decision Guide](#-net-architecture-decision-guide) — when to use what
+- [Data Structures You Should Know](#-data-structures-you-should-know) — the ones that come up in interviews
+</details>
+
+<details>
+<summary><b>Implementations & Resources</b> — code, case studies, and learning materials</summary>
+
+- [C# Implementations](#-c-implementations) — 11 runnable algorithms with detailed docs
+- [Interview Problems](#-system-design-interview-problems) — 45+ problems sorted by difficulty
+- [Real-World Case Studies](#-real-world-architecture-case-studies) — Netflix, Uber, Stripe, WhatsApp
+- [.NET Resources](#-net-specific-resources) — books, libraries, YouTube, newsletters
+- [Engineering Articles](#-must-read-engineering-articles) — 12 must-read articles from top companies
+- [Research Papers](#%EF%B8%8F-must-read-distributed-systems-papers) — 13 foundational distributed systems papers
+- [Quick Reference Cheat Sheets](#-quick-reference-cheat-sheets) — HTTP codes, capacity numbers, ports
+</details>
+
+---
+
+## ⚙️ Core Concepts
