@@ -438,3 +438,28 @@ Getting code to production safely is a system design problem in itself. These pa
 - Run integration tests against a real database (not just unit tests with mocks)
 - Automated deployment to staging → smoke tests → production
 - Always be able to roll back. If you cant roll back quickly, your deployment process is broken.
+
+### Infrastructure as Code
+Define your infrastructure in code so its reproducible, versioned, and reviewable:
+- **Bicep / ARM Templates** — Azure-native IaC. Bicep is much more readable than ARM.
+- **Terraform** — cloud-agnostic, works with Azure, AWS, GCP
+- **Pulumi** — IaC using real programming languages including C#. Nice for .NET teams because you can use the same language.
+
+### Containerization
+Docker + Kubernetes is the standard for deploying microservices:
+- Multi-stage Dockerfiles keep images small
+- Use `.dockerignore` to exclude unnecessary files
+- Never run as root in containers
+- Health check endpoints for K8s liveness/readiness probes
+- Resource limits to prevent noisy neighbor problems
+
+In .NET: `dotnet publish` has built-in container support since .NET 8. No Dockerfile needed for simple cases.
+
+---
+
+## ⚖️ System Design Tradeoffs
+
+No "right answer" exists in system design — only tradeoffs you can articulate. Interviewers want to hear WHY you'd choose one approach over another, not just what you chose.
+
+- [Top 15 Tradeoffs](https://blog.algomaster.io/p/system-design-top-15-trade-offs) — great overview, worth bookmarking
+- [Vertical vs Horizontal Scaling](https://algomaster.io/learn/system-design/vertical-vs-horizontal-scaling) — vertical = bigger Azure VM (easy but has a ceiling). Horizontal = more instances behind a load balancer (complex but unlimited). ASP.NET Core is built for horizontal scaling — just keep your services stateless.
