@@ -118,3 +118,25 @@ The whole point of system design is basically eliminating these one by one.
 ### Latency vs Throughput vs Bandwidth
 People mix these up all the time so lets be clear:
 - **Latency:** how long ONE request takes (eg. 50ms for your API to respond)
+- **Throughput:** how many requests per second your system can handle (eg. 10k RPS per Kestrel instance)
+- **Bandwidth:** the pipe size — maximum data you can push through the network (eg. 10 Gbps)
+
+You can have great throughput but terrible latency (batch processing), or great latency but low throughput (single-threaded server).
+
+- [Deep dive: Latency vs Throughput](https://algomaster.io/learn/system-design/latency-vs-throughput)
+- **In .NET:** Fun fact — Kestrel benchmarks show ASP.NET Core handling 7M+ requests per second on TechEmpower benchmarks. Use `Stopwatch` or `System.Diagnostics.Activity` for latency measurement, OpenTelemetry .NET SDK for distributed tracing across services.
+
+### Consistent Hashing
+Ok this one is really cool. Normal hashing (`key % N`) breaks horribly when you add or remove a server — basically ALL keys get remapped. Consistent hashing fixes this by putting servers on a virtual ring, so when you add/remove a server only ~K/N keys need to move (K = total keys, N = total servers).
+
+This is the backbone of distributed caches and databases. If you've ever wondered how Redis Cluster knows which node owns which key — its consistent hashing (well, hash slots technically, but same idea).
+
+- [Deep dive: Consistent Hashing](https://algomaster.io/learn/system-design/consistent-hashing)
+- **In .NET:** Microsoft Orleans uses this for grain placement. Redis Cluster uses 16384 hash slots. I've included a [full C# implementation](implementations/csharp/ConsistentHashing/ConsistentHashing.cs) in this repo — go check it out, its actually pretty elegant.
+
+### CAP Theorem
+The famous "pick 2 out of 3" theorem for distributed systems:
+- **Consistency:** every read gets the most recent write
+- **Availability:** every request gets a response (no errors)
+- **Partition Tolerance:** system works even when network between nodes breaks
+
