@@ -698,3 +698,43 @@ Real-time server → client push?
 Service → Service async (fire and forget)?
   → Message queue (RabbitMQ/Azure Service Bus via MassTransit)
 
+Service → Multiple services (fan-out)?
+  → Pub/Sub (Azure Service Bus Topics, Kafka)
+
+Long-running workflows?
+  → Azure Durable Functions or MassTransit Sagas
+
+Scheduled jobs?
+  → Hangfire or Azure Functions with timer trigger
+```
+
+### When to Use What Architecture
+
+```
+Small team (1-5 devs), single product?
+  → Modular monolith. Dont overthink it.
+
+Growing team (5-15 devs), multiple product areas?
+  → Modular monolith with well-defined module boundaries.
+    Extract the first microservice when a module needs
+    independent scaling or a different deployment cadence.
+
+Large org (15+ devs), multiple teams?
+  → Microservices with clear ownership boundaries.
+    Each team owns 1-3 services end-to-end.
+    Use .NET Aspire for orchestration.
+
+Event processing / data pipeline?
+  → Azure Functions or dedicated worker services.
+
+Need massive scale with complex state?
+  → Microsoft Orleans (virtual actor model).
+```
+
+### When to Add Caching
+
+```
+Database queries taking >100ms that are read-heavy?
+  → Add Redis cache with cache-aside pattern.
+
+Same API response requested thousands of times per second?
