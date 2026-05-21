@@ -1053,3 +1053,48 @@ These are the libraries you'll actually use when building distributed systems in
 - [dotnet](https://www.youtube.com/@dotnet) — official Microsoft channel. Standup recordings, .NET Conf, etc.
 - [Gaurav Sen](https://www.youtube.com/@gkcs) — system design fundamentals. Great for interview prep.
 - [System Design Interview](https://www.youtube.com/@SystemDesignInterview) — exactly what it sounds like
+- [Alex Hyett](https://www.youtube.com/@alexhyettdev) — software architecture and system design, explains complex topics simply
+- [Hussein Nasser](https://www.youtube.com/@haborrador) — backend engineering deep dives. Great for understanding protocols and networking.
+- [ArjanCodes](https://www.youtube.com/@ArjanCodes) — software design principles. Python-focused but concepts are universal.
+
+### Newsletters
+- [Milan Jovanovic](https://www.milanjovanovic.tech/blog) — .NET architecture newsletter. Consistently good.
+- [The Morning Brew](https://blog.cwa.me.uk/) — daily .NET and software dev links. Been running forever.
+- [ASP.NET Community Standup](https://dotnet.microsoft.com/en-us/live/community-standup) — weekly updates from the ASP.NET team. Good to stay current.
+- [ByteByteGo Newsletter](https://blog.bytebytego.com/) — system design concepts weekly. Really well written.
+- [The Pragmatic Engineer](https://newsletter.pragmaticengineer.com/) — big tech engineering culture and practices. Not .NET specific but invaluable.
+
+---
+
+## 📜 Must-Read Engineering Articles
+
+Real production systems handling billions of requests. Not theoretical — these describe actual engineering decisions and their consequences.
+
+- [How Discord stores trillions of messages](https://discord.com/blog/how-discord-stores-trillions-of-messages) — they went MongoDB → Cassandra → ScyllaDB. Great lessons on when to migrate databases and data modeling at scale.
+- [Building In-Video Search at Netflix](https://netflixtechblog.com/building-in-video-search-936766f0017c) — ML pipeline for searching inside videos. Relevant for understanding async processing architectures.
+- [How Canva scaled Media uploads from Zero to 50 Million per Day](https://www.canva.dev/blog/engineering/from-zero-to-50-million-uploads-per-day-scaling-media-at-canva/) — object storage, CDN, queue-based processing. The scaling journey is really well documented.
+- [How Airbnb avoids double payments](https://medium.com/airbnb-engineering/avoiding-double-payments-in-a-distributed-payments-system-2981f6b070bb) — idempotency in distributed payment systems. If your building anything involving money in .NET, read this.
+- [Stripe's payments APIs - The first 10 years](https://stripe.com/blog/payment-api-design) — API design masterclass. Study this before designing your REST APIs.
+- [Real time messaging at Slack](https://slack.engineering/real-time-messaging/) — WebSocket architecture at massive scale. Directly relevant if your building SignalR-based systems.
+- [Scaling Memcache at Facebook](https://research.facebook.com/publications/scaling-memcache-at-facebook/) — how Facebook uses memcached to handle billions of requests. Lessons on cache invalidation, thundering herd, and multi-region caching.
+- [How Shopify Manages API Versioning](https://shopify.engineering/api-versioning-at-shopify) — practical lessons on API versioning at scale. Relevant for any API designer.
+- [Twitter's Architecture for Timelines](https://blog.twitter.com/engineering/en_us/topics/infrastructure/2017/the-infrastructure-behind-twitter-scale) — fan-out on write vs fan-out on read tradeoff. Classic system design interview topic.
+- [Uber's Real-Time Data Infrastructure](https://www.uber.com/blog/real-time-exactly-once-ad-event-processing/) — exactly-once processing, real-time data pipelines, deduplication at scale.
+- [How GitHub Manages MySQL at Scale](https://github.blog/engineering/infrastructure/mysql-high-availability-at-github/) — MySQL high availability, sharding, and zero-downtime schema migrations.
+- [Pinterest's Sharding Architecture](https://medium.com/pinterest-engineering/sharding-pinterest-how-we-scaled-our-mysql-fleet-3f341e96ca6f) — real-world database sharding. Great for understanding shard key selection and migration.
+
+---
+
+## 🗞️ Must-Read Distributed Systems Papers
+
+The foundational papers that invented modern distributed systems. Dense but rewarding — they explain *why* the tools you use daily work the way they do.
+
+- [Paxos: The Part-Time Parliament](https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf) — the foundational consensus algorithm. Hard to read (Lamport wrote it as a story about a Greek parliament, which is either genius or annoying depending on your mood).
+- [Raft: In Search of an Understandable Consensus Algorithm](https://raft.github.io/raft.pdf) — designed as an understandable alternative to Paxos. Used by etcd (Kubernetes), Consul, CockroachDB. Way easier to grok than Paxos.
+- [MapReduce](https://research.google.com/archive/mapreduce-osdi04.pdf) — Google's parallel processing framework. The basis for Hadoop, Spark, and basically all batch processing.
+- [The Google File System](https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf) — distributed file system. Foundation for HDFS and cloud storage services.
+- [Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) — Amazon's key-value store. Eventual consistency, consistent hashing, vector clocks. Influenced DynamoDB, Cassandra, Riak.
+- [Kafka](https://notes.stephenholiday.com/Kafka.pdf) — the paper behind Kafka. Essential if your doing event-driven .NET with MassTransit or Confluent.Kafka.
+- [Spanner](https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf) — Google's globally distributed database with TrueTime. This paper influenced Cosmos DB's consistency model.
+- [Bigtable](https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf) — column-family storage. Influenced HBase, Cassandra, Azure Table Storage.
+- [ZooKeeper](https://www.usenix.org/legacy/event/usenix10/tech/full_papers/Hunt.pdf) — distributed coordination. Used by Kafka for cluster management.
