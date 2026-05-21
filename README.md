@@ -158,3 +158,23 @@ When the primary server dies, something needs to take over. Two flavors:
 - **Active-Active:** both servers handling traffic simultaneously. No downtime on failure but way more complex (you need to deal with data conflicts).
 
 - [Deep dive: Failover](https://www.druva.com/glossary/what-is-a-failover-definition-and-related-faqs)
+- **In .NET:** SQL Server Always On Failover Cluster, Azure App Service deployment slots (great for zero-downtime deploys), Azure Front Door for global failover.
+
+### Fault Tolerance
+Goes beyond failover — can your system keep working (maybe at reduced capacity) when things partially break? Like if one microservice goes down, does the whole app crash or does it gracefully degrade?
+
+- [Deep dive: Fault Tolerance](https://www.cockroachlabs.com/blog/what-is-fault-tolerance/)
+- **In .NET:** This is where Polly really shines. Chain together retry → circuit breaker → timeout → fallback in a `ResiliencePipeline`. Combine with `IHttpClientFactory` resilience handlers. Your middleware pipeline in ASP.NET Core should have graceful degradation baked in from day one.
+
+### Idempotency (yes its that important)
+I mentioned this in API fundamentals too but its worth repeating here because its one of the most underrated concepts in system design. An operation is idempotent if doing it multiple times has the same effect as doing it once.
+
+Why does this matter? Because in distributed systems, messages get delivered more than once. Networks retry. Users double-click buttons. Queues redeliver. If your operations arent idempotent, you get duplicate orders, double charges, and other fun stuff.
+
+**Tip for interviews:** whenever you design a write operation in a system design interview, mention idempotency. Interviewers love it because it shows you think about real-world failure modes.
+
+---
+
+## 🌐 Networking Fundamentals
+
+Every request from your Blazor frontend to your ASP.NET Core API traverses these layers. When something breaks, knowing where to look saves hours of debugging.
