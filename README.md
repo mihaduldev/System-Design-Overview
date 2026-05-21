@@ -848,3 +848,53 @@ Changing a live system without breaking it — some of the hardest problems in e
 - **Feature Flags** — gate new functionality behind flags. Roll out to 1% → 10% → 50% → 100%. Roll back by flipping the flag. In .NET: `Microsoft.FeatureManagement`.
 
 ### Data Migrations
+- **ETL (Extract, Transform, Load)** — for bulk data migration between systems. Azure Data Factory for cloud-scale ETL.
+- **CDC (Change Data Capture)** — keep two systems in sync during migration. Old system writes, CDC captures changes, new system applies them. Debezium + Kafka is the standard approach.
+- **Dual Writes** — write to both old and new system during migration. Simpler than CDC but risky (what if one write fails?). Use the outbox pattern if you go this route.
+
+---
+
+## 💻 C# Implementations
+
+All code is written in **C# targeting .NET 8+**. Each file has detailed XML docs explaining the algorithm, its tradeoffs, when to use it, and how it maps to real .NET tools and libraries. You can actually run these — they all have demo methods.
+
+### Consistent Hashing
+
+| Algorithm | What it does | Code |
+|-----------|-------------|------|
+| Consistent Hash Ring | Virtual node-based ring with MD5. Minimal key remapping when servers join/leave. | [ConsistentHashing.cs](implementations/csharp/ConsistentHashing/ConsistentHashing.cs) |
+
+### Load Balancing Algorithms
+Five different strategies. Which one you pick depends on your situation — theres no universally "best" one.
+
+| Algorithm | What it does | Code |
+|-----------|-------------|------|
+| Round Robin | Simplest. Cycles through servers sequentially. | [RoundRobin.cs](implementations/csharp/LoadBalancingAlgorithms/RoundRobin.cs) |
+| Weighted Round Robin | Same but servers with higher weights get more traffic. Good for mixed hardware. | [WeightedRoundRobin.cs](implementations/csharp/LoadBalancingAlgorithms/WeightedRoundRobin.cs) |
+| IP Hash | Client IP determines server. Same client always hits same server (sticky sessions). | [IpHash.cs](implementations/csharp/LoadBalancingAlgorithms/IpHash.cs) |
+| Least Connections | Routes to server with fewest active connections. Adapts to real-time load. | [LeastConnections.cs](implementations/csharp/LoadBalancingAlgorithms/LeastConnections.cs) |
+| Least Response Time | Routes to fastest server. Best for heterogeneous environments. | [LeastResponseTime.cs](implementations/csharp/LoadBalancingAlgorithms/LeastResponseTime.cs) |
+
+### Rate Limiting Algorithms
+Five approaches. ASP.NET Core 7+ has three of these built-in, which is pretty great.
+
+| Algorithm | What it does | ASP.NET Core Built-in? | Code |
+|-----------|-------------|----------------------|------|
+| Fixed Window Counter | Simple counter per time window. Has boundary spike issue. | `AddFixedWindowLimiter` | [FixedWindowCounter.cs](implementations/csharp/RateLimiting/FixedWindowCounter.cs) |
+| Sliding Window Log | Tracks every timestamp. Most accurate but memory hungry. | Custom `IRateLimiterPolicy` | [SlidingWindowLog.cs](implementations/csharp/RateLimiting/SlidingWindowLog.cs) |
+| Sliding Window Counter | Weighted estimate across windows. Best balance of accuracy vs memory. | `AddSlidingWindowLimiter` | [SlidingWindowCounter.cs](implementations/csharp/RateLimiting/SlidingWindowCounter.cs) |
+| Token Bucket | Tokens refill over time. Allows controlled bursts. | `AddTokenBucketLimiter` | [TokenBucket.cs](implementations/csharp/RateLimiting/TokenBucket.cs) |
+| Leaky Bucket | Queue based, constant output rate. Smooths bursty traffic. | Nope, roll your own | [LeakyBucket.cs](implementations/csharp/RateLimiting/LeakyBucket.cs) |
+
+### Quick Comparison
+
+```
+┌──────────────────┬──────────┬──────────┬───────────────┐
+│ Algorithm        │ Memory   │ Accuracy │ Burst Control │
+├──────────────────┼──────────┼──────────┼───────────────┤
+│ Fixed Window     │ O(1)     │ Low      │ Poor (edges)  │
+│ Sliding Log      │ O(N)     │ Exact    │ Excellent     │
+│ Sliding Counter  │ O(1)     │ High     │ Good          │
+│ Token Bucket     │ O(1)     │ High     │ Controlled    │
+│ Leaky Bucket     │ O(N)     │ High     │ Smoothed      │
+└──────────────────┴──────────┴──────────┴───────────────┘
