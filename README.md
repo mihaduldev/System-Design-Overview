@@ -463,3 +463,33 @@ No "right answer" exists in system design — only tradeoffs you can articulate.
 
 - [Top 15 Tradeoffs](https://blog.algomaster.io/p/system-design-top-15-trade-offs) — great overview, worth bookmarking
 - [Vertical vs Horizontal Scaling](https://algomaster.io/learn/system-design/vertical-vs-horizontal-scaling) — vertical = bigger Azure VM (easy but has a ceiling). Horizontal = more instances behind a load balancer (complex but unlimited). ASP.NET Core is built for horizontal scaling — just keep your services stateless.
+- [Concurrency vs Parallelism](https://blog.algomaster.io/p/concurrency-vs-parallelism) — concurrency = multiple tasks making progress (async/await, `Task.WhenAll`). Parallelism = multiple tasks running simultaneously (`Parallel.ForEachAsync`, PLINQ). In ASP.NET Core: concurrency for I/O-bound work, parallelism for CPU-bound work.
+- [Long Polling vs WebSockets](https://blog.algomaster.io/p/long-polling-vs-websockets) — long polling holds the connection open waiting for data. WebSockets are full-duplex persistent connections. In .NET just use SignalR — it automaticaly negotiates the best transport.
+- [Batch vs Stream Processing](https://blog.algomaster.io/p/batch-processing-vs-stream-processing) — batch = process accumulated data periodically (Azure Data Factory, Hangfire). Stream = process as it arrives (Kafka, Azure Stream Analytics, `System.Threading.Channels`).
+- [Stateful vs Stateless](https://blog.algomaster.io/p/stateful-vs-stateless-architecture) — stateless = each request is independent (ASP.NET Core APIs, Azure Functions). Stateful = server remembers client state (SignalR connections, Orleans grains). Stateless is easier to scale, stateful has simpler logic.
+- [Strong vs Eventual Consistency](https://blog.algomaster.io/p/strong-vs-eventual-consistency) — strong = reads always return latest write. Eventual = reads might be slightly stale. In .NET: SQL Server sync commit = strong. Cosmos DB lets you pick. Redis replicas = eventual.
+- [Read-Through vs Write-Through Cache](https://blog.algomaster.io/p/59cae60d-9717-4e20-a59e-759e370db4e5) — read-through: cache fetches from DB on miss. Write-through: writes update both cache and DB. Write-behind: cache first, async DB flush. Implement with `IDistributedCache` + custom middleware.
+- [Push vs Pull](https://blog.algomaster.io/p/af5fe2fe-9a4f-4708-af43-184945a243af) — push = server sends to client (SignalR, webhooks). Pull = client requests data (REST polling). SignalR is .NET's go-to push technology.
+- [REST vs RPC](https://blog.algomaster.io/p/106604fb-b746-41de-88fb-60e932b2ff68) — REST is resource-oriented (HTTP verbs, JSON). gRPC is action-oriented (binary Protobuf, strongly typed). Use REST for public APIs, gRPC for internal service-to-service calls (its like 10x faster on serialization).
+- [Sync vs Async Communication](https://blog.algomaster.io/p/aec1cebf-6060-45a7-8e00-47364ca70761) — sync = HTTP req/response, caller waits. Async = message queue, caller moves on. Use async for non-critical paths and cross-service communication.
+- [Latency vs Throughput](https://aws.amazon.com/compare/the-difference-between-throughput-and-latency/) — optimizing for one often hurts the other. Batching helps throughput but increases per-request latency. Caching reduces latency but adds complexity.
+- **Simplicity vs Flexibility** — the one nobody talks about. Every abstraction layer, every configuration option, every "what if we need to change this later" adds complexity. Most of the time the simpler solution is better even if its less flexible. You can always refactor later when you actually need it. YAGNI (You Aint Gonna Need It) is the most underrated principle in software engineering.
+- **Consistency vs Performance** — strong consistency requires coordination (locks, consensus, synchronous replication) which adds latency. Eventual consistency is faster but your code needs to handle stale reads. Pick based on your domain — financial transactions need strong consistency, social media feeds are fine with eventual.
+
+---
+
+## 📐 Back-of-Envelope Estimation
+
+"How much storage does this need?" "How many servers?" Interviewers love estimation questions. Memorize these numbers and you'll nail them every time.
+
+### Numbers Every Developer Should Know
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│              LATENCY NUMBERS (APPROXIMATE)                   │
+├──────────────────────────────────────────────────────────────┤
+│ L1 cache reference ..................... 0.5 ns               │
+│ L2 cache reference ..................... 7 ns                 │
+│ Main memory (RAM) reference ........... 100 ns               │
+│ SSD random read ....................... 150 μs (~150,000 ns)  │
+│ HDD random read ....................... 10 ms                 │
