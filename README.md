@@ -140,3 +140,21 @@ The famous "pick 2 out of 3" theorem for distributed systems:
 - **Availability:** every request gets a response (no errors)
 - **Partition Tolerance:** system works even when network between nodes breaks
 
+The thing people often miss — network partitions WILL happen, its not optional. So really your choosing between CP (consistent but might reject requests during partition) or AP (always responds but might give you stale data).
+
+- [Deep dive: CAP Theorem](https://algomaster.io/learn/system-design/cap-theorem)
+- **In .NET:** SQL Server Always On with synchronous commit = CP. Azure Cosmos DB is interesting because it lets you *choose* on a sliding scale from Strong (CP) to Eventual (AP). Redis replication is AP by default — your read replicas might be slightly behind.
+
+### PACELC Theorem
+Most people stop at CAP but theres actually a more useful extension called PACELC. It says:
+- **If** theres a **P**artition, choose between **A**vailability and **C**onsistency (same as CAP)
+- **E**lse (no partition, normal operation), choose between **L**atency and **C**onsistency
+
+This is actually more practical because most of the time your system is NOT partitioned. So the real question is: during normal operations, do you want low latency or strong consistency? Cosmos DB's consistency levels are basically a PACELC slider.
+
+### Failover
+When the primary server dies, something needs to take over. Two flavors:
+- **Active-Passive:** standby server is just sitting there waiting. When primary dies it kicks in. Simple, but theres a gap during switchover.
+- **Active-Active:** both servers handling traffic simultaneously. No downtime on failure but way more complex (you need to deal with data conflicts).
+
+- [Deep dive: Failover](https://www.druva.com/glossary/what-is-a-failover-definition-and-related-faqs)
