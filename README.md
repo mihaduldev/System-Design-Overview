@@ -1183,3 +1183,9 @@ GNU General Public License v3.0 — see the [LICENSE](LICENSE) file.
 Found something wrong? Want to add a concept or improve an explanation? PRs are welcome. Just keep the .NET focus and the practical, no-nonsense tone.
 
 ---
+
+<p align="center">
+  <b>Built for .NET developers who want to understand system design, not just memorize answers.</b><br><br>
+  If this helped you, give it a ⭐ and share it with your team.<br>
+  Every star helps other .NET developers discover this resource.
+</p>
