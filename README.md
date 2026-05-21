@@ -668,3 +668,33 @@ Need ACID + complex queries + relationships?
 
 Need document storage with flexible schema?
   → Azure Cosmos DB (or MongoDB)
+
+Need a cache / session store / simple key-value?
+  → Redis (via StackExchange.Redis)
+
+Need full-text search?
+  → Elasticsearch (via NEST/Elastic.Clients.Elasticsearch)
+
+Need time-series data (metrics, IoT)?
+  → InfluxDB or Azure Data Explorer
+
+Need graph relationships (social networks, recommendations)?
+  → Neo4j (via Neo4j.Driver)
+
+Not sure?
+  → Start with PostgreSQL. It handles 95% of use cases.
+```
+
+### When to Use What Communication Pattern
+
+```
+Client → Server (request/response)?
+  → REST (ASP.NET Core Web API) for external
+  → gRPC for internal service-to-service (faster)
+
+Real-time server → client push?
+  → SignalR
+
+Service → Service async (fire and forget)?
+  → Message queue (RabbitMQ/Azure Service Bus via MassTransit)
+
