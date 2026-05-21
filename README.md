@@ -898,3 +898,43 @@ Five approaches. ASP.NET Core 7+ has three of these built-in, which is pretty gr
 │ Token Bucket     │ O(1)     │ High     │ Controlled    │
 │ Leaky Bucket     │ O(N)     │ High     │ Smoothed      │
 └──────────────────┴──────────┴──────────┴───────────────┘
+```
+
+---
+
+## ✅ [How to Answer a System Design Interview Problem](https://algomaster.io/learn/system-design-interviews/answering-framework)
+
+<p align="center">
+  <img src="diagrams/interview-template.png" width="600">
+</p>
+
+---
+
+## 💻 System Design Interview Problems
+
+Practice these. Start with easy ones and work your way up. For each problem try to think about it with .NET in mind — what libraries would you use, what Azure services, how would you structure the ASP.NET Core solution.
+
+### Easy
+- [Design URL Shortener like TinyURL](https://algomaster.io/learn/system-design-interviews/design-url-shortener)
+- [Design Autocomplete for Search Engines](https://algomaster.io/learn/system-design-interviews/design-instagram)
+- [Design Load Balancer](https://algomaster.io/learn/system-design-interviews/design-load-balancer)
+- [Design Content Delivery Network (CDN)](https://www.youtube.com/watch?v=8zX0rue2Hic)
+- [Design Parking Garage](https://www.youtube.com/watch?v=NtMvNh0WFVM)
+- [Design Vending Machine](https://www.youtube.com/watch?v=D0kDMUgo27c)
+- [Design Distributed Key-Value Store](https://www.youtube.com/watch?v=rnZmdmlR-2M)
+- [Design Distributed Cache](https://www.youtube.com/watch?v=iuqZvajTOyA)
+- [Design Authentication System](https://www.youtube.com/watch?v=uj_4vxm9u90)
+- [Design Unified Payments Interface (UPI)](https://www.youtube.com/watch?v=QpLy0_c_RXk)
+
+### Medium
+- [Design WhatsApp](https://algomaster.io/learn/system-design-interviews/design-whatsapp)
+- [Design Spotify](https://algomaster.io/learn/system-design-interviews/design-spotify)
+- [Design Instagram](https://algomaster.io/learn/system-design-interviews/design-instagram)
+- [Design Notification Service](https://algomaster.io/learn/system-design-interviews/design-notification-service)
+- [Design Distributed Job Scheduler](https://blog.algomaster.io/p/design-a-distributed-job-scheduler)
+- [Design Tinder](https://www.youtube.com/watch?v=tndzLznxq40)
+- [Design Facebook](https://www.youtube.com/watch?v=9-hjBGxuiEs)
+- [Design Twitter](https://www.youtube.com/watch?v=wYk0xPP_P_8)
+- [Design Reddit](https://www.youtube.com/watch?v=KYExYE_9nIY)
+- [Design Netflix](https://www.youtube.com/watch?v=psQzyFfsUGU)
+- [Design Youtube](https://www.youtube.com/watch?v=jPKTo1iGQiE)
