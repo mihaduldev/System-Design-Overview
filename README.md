@@ -578,3 +578,33 @@ The interviewer will pick a component to dig into. Be ready to go deep on:
 - API endpoint design
 - How caching works
 - How you handle failure scenarios
+- How you'd scale specific bottlenecks
+
+**Step 5: Wrap Up (3-5 mins)**
+Discuss tradeoffs you made, what you'd improve with more time, monitoring strategy.
+
+### Tips That Actually Help
+
+1. **Think out loud.** The interview is about your thought process, not the final answer. Silence is the worst thing you can do.
+
+2. **Start simple, add complexity.** Design for a single server first. Then scale it. Interviewers want to see you iterate, not drop a perfect architecture from the sky.
+
+3. **Always mention tradeoffs.** "I chose SQL here because we need ACID for payments, but the tradeoff is it wont scale horizontally as easily as NoSQL." This is what separates senior from junior.
+
+4. **Dont memorize architectures, learn patterns.** Every URL shortener article shows the same design. Interviewers know this. What impresses them is when you explain WHY each component exists.
+
+5. **Know your numbers.** How long does a disk seek take? How much data can you store in Redis? How many connections can a SQL Server handle? See the estimation section above.
+
+6. **Mention failure modes.** "What happens if Redis goes down?" "What if there's a network partition?" Proactively addressing failures shows maturity.
+
+7. **Talk about monitoring.** "I'd add a dashboard tracking p99 latency, error rate, and queue depth." Shows you think about operations, not just building.
+
+8. **As a .NET developer,** its totally fine to reference specific .NET tools and libraries. "I'd use SignalR for real-time notifications" or "YARP for the API gateway" — it shows you can actually build what you're designing, not just draw boxes.
+
+### Common Mistakes in Interviews
+- Jumping straight to the solution without clarifying requirements
+- Over-engineering (adding Kafka when a simple queue would do)
+- Under-engineering (ignoring scale when the problem clearly needs it)
+- Not discussing tradeoffs
+- Only designing the happy path (what happens when things fail?)
+- Getting stuck on one component for too long
