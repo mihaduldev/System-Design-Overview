@@ -1128,3 +1128,28 @@ Quick-reference tables for interview prep and design sessions. Bookmark this sec
 503 Service Unavail — server overloaded or maintenance
 504 Gateway Timeout — backend took too long to respond
 ```
+
+### Quick Capacity Numbers
+```
+1 web server (ASP.NET Core / Kestrel) .... ~1,000-10,000 RPS
+1 SQL Server instance .................... ~5,000-50,000 QPS
+1 Redis instance ......................... ~100,000 ops/sec
+1 Kafka broker ........................... ~200,000 msg/sec
+1 RabbitMQ instance ...................... ~20,000-50,000 msg/sec
+Azure Cosmos DB (single partition) ....... ~10,000 RU/s
+Azure Service Bus (Premium) .............. ~1,000 msg/sec per MU
+
+Single SQL table comfortable limit ....... ~100M-500M rows
+Redis max memory (practical) ............. ~25-100 GB
+Max HTTP request size (default) .......... ~28.6 MB (Kestrel)
+WebSocket connections per server ......... ~10,000-65,000
+```
+
+### Availability Nines Table
+```
+Availability    Annual Downtime     Monthly Downtime
+99%             3.65 days           7.31 hours
+99.9%           8.77 hours          43.83 minutes
+99.95%          4.38 hours          21.92 minutes
+99.99%          52.60 minutes       4.38 minutes
+99.999%         5.26 minutes        26.30 seconds
