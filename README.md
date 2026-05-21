@@ -408,3 +408,33 @@ builder.Services.AddHealthChecks()
     .AddSqlServer(connectionString)        // checks DB connectivity
     .AddRedis(redisConnectionString)        // checks Redis
     .AddAzureServiceBusTopic(sbConn, topic) // checks message broker
+    .AddUrlGroup(new Uri("https://dependency.api/health")); // checks downstream API
+
+app.MapHealthChecks("/health");
+app.MapHealthChecks("/health/ready", new() { Predicate = check => check.Tags.Contains("ready") });
+app.MapHealthChecks("/health/live", new() { Predicate = _ => false }); // just checks if app is running
+```
+
+### Alerting Rules of Thumb
+- Alert on symptoms (high error rate), not causes (high CPU). High CPU might be fine if error rate is normal.
+- Use percentiles not averages for latency. P99 at 5s means 1 in 100 users waits 5 seconds — the average might be 200ms.
+- Set up alerts for your SLOs (service level objectives), not arbitrary thresholds.
+- Dont alert on things that dont need human intervention. Alert fatigue is real and dangerous.
+
+---
+
+## 🚀 DevOps & Deployment Patterns
+
+Getting code to production safely is a system design problem in itself. These patterns minimize risk.
+
+### Deployment Strategies
+- **Rolling Update:** replace instances one at a time. Old and new versions run simultaneously during the rollout. Default in Kubernetes. Risk: API compatibility between old and new version.
+- **Blue-Green Deployment:** run two identical environments (blue = current, green = new). Switch traffic from blue to green once verified. Instant rollback by switching back. In Azure: App Service deployment slots.
+- **Canary Deployment:** route a small percentage of traffic (1-5%) to the new version. Monitor for errors. Gradually increase if healthy. In .NET: YARP with weighted routing, Azure Front Door traffic splitting.
+- **Feature Flags:** deploy code to production but dont enable it for all users. Toggle features on/off without deploying. In .NET: `Microsoft.FeatureManagement` package, LaunchDarkly, Azure App Configuration.
+
+### CI/CD Essentials
+- Build and test on every PR (GitHub Actions, Azure DevOps Pipelines)
+- Run integration tests against a real database (not just unit tests with mocks)
+- Automated deployment to staging → smoke tests → production
+- Always be able to roll back. If you cant roll back quickly, your deployment process is broken.
