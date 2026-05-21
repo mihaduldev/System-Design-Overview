@@ -1173,3 +1173,13 @@ Availability    Annual Downtime     Monthly Downtime
 ---
 
 ## License
+
+GNU General Public License v3.0 — see the [LICENSE](LICENSE) file.
+
+---
+
+## Contributing
+
+Found something wrong? Want to add a concept or improve an explanation? PRs are welcome. Just keep the .NET focus and the practical, no-nonsense tone.
+
+---
