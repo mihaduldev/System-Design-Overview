@@ -608,3 +608,43 @@ Discuss tradeoffs you made, what you'd improve with more time, monitoring strate
 - Not discussing tradeoffs
 - Only designing the happy path (what happens when things fail?)
 - Getting stuck on one component for too long
+- Not drawing diagrams (always draw, even if your drawing is terrible)
+
+---
+
+## ⚠️ Common Mistakes & Anti-Patterns
+
+Mistakes I've seen (and made) in production. Learn from other people's pain — its cheaper.
+
+### Architecture Anti-Patterns
+
+**Distributed Monolith** — you split into microservices but they're all tightly coupled, share a database, and must be deployed together. You got all the complexity of microservices with none of the benefits. Fix: each service owns its data, communicates via async messaging.
+
+**Premature Microservices** — going microservices before you even have product-market fit. Your changing things so fast that the service boundaries keep shifting. Fix: start with a modular monolith, extract microservices when you have stable domain boundaries.
+
+**Shared Database** — multiple services reading/writing to the same database tables. Changes to the schema require coordinating across all teams. This is the #1 killer of microservices architectures. Fix: database per service, sync via events.
+
+**God Service** — one service that does everything. Its the new monolith, just hosted in a container. Usually called something vague like "CoreService" or "PlatformService". Fix: identify bounded contexts, split along business capability lines.
+
+**Chatty Services** — a single user action requires 15 service-to-service calls. Latency adds up, reliability drops (each call can fail). Fix: redesign service boundaries so common operations are within a single service, or use the BFF (Backend For Frontend) pattern to aggregate.
+
+### Database Anti-Patterns
+
+**N+1 Queries** — already mentioned but saying it again because its SO common. Load list of parents, then for each parent query children. In .NET: always use `.Include()` or `.Select()` projection. Enable EF Core logging to see generated SQL.
+
+**Missing Indexes** — slow queries that could be fast with an index. Check your query plans. In EF Core: use `entity.HasIndex()` in your `OnModelCreating`. For existing databases: look at SQL Server's missing index DMVs.
+
+**Unbounded Queries** — `SELECT * FROM Orders` with no pagination, filtering, or limit. One day your table has 50 million rows and the query takes 30 seconds. Fix: always paginate, always set a limit, project only needed columns.
+
+**Storing Files in Database** — putting images, PDFs, videos in SQL Server BLOB columns. Your database backup is now 500 GB and queries are slow. Fix: store files in Azure Blob Storage / S3, store only the URL in the database.
+
+### Caching Anti-Patterns
+
+**Cache Everything** — caching data thats rarely accessed or changes frequently. The cache hit rate is low and stale data causes bugs. Fix: cache hot data with short TTLs, measure your hit rate.
+
+**No Expiry** — cached data lives forever. Works great until the underlying data changes and your users see stale data for hours. Fix: always set TTL. Use event-driven invalidation for critical data.
+
+**Cache Avalanche** — all your cache keys expire at the same time (because they were all set with the same TTL at the same time). Massive DB spike. Fix: add random jitter to TTLs (`baseExpiry + Random(0, 60 seconds)`).
+
+### Messaging Anti-Patterns
+
