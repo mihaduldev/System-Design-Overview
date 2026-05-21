@@ -303,3 +303,18 @@ Two types:
 The problem: you need to save to the database AND publish a message, but doing both atomically is impossible (database transaction doesnt cover the message broker). If the app crashes between the two, you lose the message.
 
 Solution: save the message TO the database (in an "outbox" table) as part of the same transaction. A background process reads the outbox and publishes to the message broker.
+
+**In .NET:** MassTransit has built-in outbox support with EF Core. Wolverine does too. If your doing messaging without the outbox pattern, your losing messages and probably dont realize it.
+
+### Strangler Fig Pattern
+For migrating from a legacy monolith to microservices. Instead of rewriting everything (which almost always fails), you gradually "strangle" the old system. New features go to the new system. Old features get migrated one by one. A routing layer (YARP, API gateway) directs traffic to old or new based on the feature.
+
+Named after strangler fig trees that grow around existing trees. Its the safest migration strategy and I've used it successfully multiple times.
+
+### Sidecar Pattern
+Deploy a helper process alongside your main service that handles cross-cutting concerns (logging, monitoring, networking, security). The main service doesnt need to know about these concerns.
+
+**In .NET:** Dapr (Distributed Application Runtime) is basically the sidecar pattern as a product. It handles service invocation, state management, pub/sub, and more — all through a sidecar process. Also: Envoy proxy as a sidecar for service mesh (Istio, Linkerd).
+
+### Ambassador Pattern
+Similar to sidecar but specifically for handling outbound connections. The ambassador acts as a proxy between your service and external services, handling retry logic, circuit breaking, and monitoring.
