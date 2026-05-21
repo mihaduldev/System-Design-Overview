@@ -738,3 +738,43 @@ Database queries taking >100ms that are read-heavy?
   → Add Redis cache with cache-aside pattern.
 
 Same API response requested thousands of times per second?
+  → Add output caching middleware in ASP.NET Core.
+
+Static assets (images, CSS, JS)?
+  → CDN (Azure Front Door / Azure CDN).
+
+User sessions?
+  → Redis via IDistributedCache.
+
+Expensive computation results?
+  → IMemoryCache for single-server, Redis for multi-server.
+
+Not sure if you need caching?
+  → You probably dont yet. Optimize queries first.
+    Add caching only when you have measurable evidence.
+```
+
+---
+
+## 🏗️ Data Structures You Should Know
+
+You dont need to implement these from scratch, but knowing what they are, when they're used, and their tradeoffs gives you a real edge in interviews.
+
+- **Hash Table** — O(1) lookup. The backbone of caches, databases indexes, and... basically everything. In .NET: `Dictionary<TKey, TValue>`, `ConcurrentDictionary<TKey, TValue>` for thread safety.
+- **B-Tree / B+ Tree** — balanced tree used for database indexes. Optimized for disk access (minimizes I/O by keeping many keys per node). SQL Server and PostgreSQL both use B+ trees for their indexes. Understanding this helps you understand why index order matters.
+- **LSM-Tree (Log-Structured Merge Tree)** — write-optimized data structure. Writes go to an in-memory table, then flush to sorted disk files, which periodically merge. Used by Cassandra, RocksDB, LevelDB. This is why NoSQL databases have great write performance.
+- **Skip List** — probabilistic sorted data structure with O(log n) operations. Used by Redis for sorted sets (ZSET). When you do `ZADD` and `ZRANGEBYSCORE` in Redis, you're using a skip list.
+- **Bloom Filter** — already covered above. Probabilistic set membership. "Definitely not" or "maybe yes". Great for avoiding expensive lookups.
+- **Trie (Prefix Tree)** — tree where each node is a character. Used for autocomplete, spell checking, and IP routing tables. Comes up in "Design Autocomplete" interviews.
+- **Consistent Hash Ring** — covered in core concepts. Used for distributed caching and database sharding.
+- **Merkle Tree** — hash tree where each node is the hash of its children. Used by Git, blockchain, and Cassandra/DynamoDB for data synchronization (anti-entropy). Efficiently detects differences between two datasets.
+- **Quadtree / Geohash** — spatial data structures for geographic queries. "Find all restaurants within 5km." Used by Uber, Google Maps, Yelp. Comes up in "Design Uber" and "Design Yelp" interviews. In .NET: `NetTopologySuite` for spatial operations, SQL Server spatial indexes.
+- **HyperLogLog** — probabilistic data structure for counting unique elements. Uses tiny memory (~12KB) to estimate cardinality of billions of items with ~0.81% error. Redis has built-in HyperLogLog commands. Used for counting unique visitors, unique IPs, etc.
+- **Min-Heap / Priority Queue** — for getting the minimum element efficiently. Used in job schedulers, rate limiters, and "top K" problems. In .NET: `PriorityQueue<TElement, TPriority>` (built-in since .NET 6).
+
+---
+
+## ⚡ Performance & Optimization
+
+Practical tips for making .NET apps fast in production. Remember: measure first, optimize second.
+
