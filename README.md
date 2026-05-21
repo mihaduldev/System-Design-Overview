@@ -338,3 +338,23 @@ When a call fails, retry it — but wait progressively longer between retries (1
 
 ---
 
+## 🔒 Security Fundamentals
+
+Not a full security course, but these are the concepts that come up in every system design conversation and code review.
+
+### Authentication vs Authorization
+- **Authentication (AuthN):** who are you? (login, JWT, OAuth)
+- **Authorization (AuthZ):** what are you allowed to do? (roles, policies, permissions)
+
+In .NET: ASP.NET Core Identity for user management, JWT bearer tokens for API auth, OAuth 2.0 / OpenID Connect with IdentityServer or Duende IdentityServer, Azure AD / Entra ID for enterprise. Use `[Authorize]` attribute + policy-based authorization.
+
+### OAuth 2.0 & OpenID Connect
+OAuth 2.0 handles authorization (granting access to resources). OpenID Connect (OIDC) adds authentication on top (verifying identity). Together they power "Login with Google/GitHub/Microsoft".
+
+**In .NET:** `Microsoft.AspNetCore.Authentication.OpenIdConnect` for server-side, `Microsoft.Identity.Web` for Azure AD integration. For building your own identity provider: Duende IdentityServer or OpenIddict.
+
+### JWT (JSON Web Tokens)
+Self-contained tokens that carry claims (user ID, roles, permissions). The server doesn't need to look anything up — just verify the signature. But they cant be revoked until they expire, so keep expiry times short (15 mins) and use refresh tokens for long sessions.
+
+**Gotcha:** JWTs are NOT encrypted by default. Anyone can decode and read the claims. Dont put sensitive data in them. They're only signed (proving they havent been tampered with).
+
