@@ -1098,3 +1098,13 @@ The foundational papers that invented modern distributed systems. Dense but rewa
 - [Spanner](https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf) — Google's globally distributed database with TrueTime. This paper influenced Cosmos DB's consistency model.
 - [Bigtable](https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf) — column-family storage. Influenced HBase, Cassandra, Azure Table Storage.
 - [ZooKeeper](https://www.usenix.org/legacy/event/usenix10/tech/full_papers/Hunt.pdf) — distributed coordination. Used by Kafka for cluster management.
+- [LSM-Tree](https://www.cs.umb.edu/~poneil/lsmtree.pdf) — the data structure behind Cassandra, LevelDB, RocksDB. Explains why NoSQL databases have such good write performance.
+- [Chubby](https://static.googleusercontent.com/media/research.google.com/en//archive/chubby-osdi06.pdf) — Google's distributed lock service. Basically the predecessor to ZooKeeper and etcd.
+- [Amazon Aurora](https://web.stanford.edu/class/cs245/readings/aurora.pdf) — how AWS rebuilt MySQL for the cloud. Separating storage from compute, quorum-based replication. Really interesting architecture.
+- [CRDTs: Conflict-free Replicated Data Types](https://hal.inria.fr/inria-00609399/document) — data structures that can be merged without coordination. Used for real-time collaboration (Google Docs, Figma). Comes up in "Design Google Docs" interviews.
+
+---
+
+## 📋 Quick Reference Cheat Sheets
+
+Quick-reference tables for interview prep and design sessions. Bookmark this section.
