@@ -518,3 +518,28 @@ No "right answer" exists in system design — only tradeoffs you can articulate.
 │ 1 MB = 1,000 KB = 10^6 bytes                                │
 │ 1 GB = 1,000 MB = 10^9 bytes                                │
 │ 1 TB = 1,000 GB = 10^12 bytes                               │
+│ 1 PB = 1,000 TB = 10^15 bytes                               │
+└──────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────┐
+│                    TIME MATH                                 │
+├──────────────────────────────────────────────────────────────┤
+│ Seconds in a day ........... 86,400  (~10^5 or ~100K)        │
+│ Seconds in a month ......... 2.6M    (~2.5 × 10^6)          │
+│ Seconds in a year .......... 31.5M   (~3 × 10^7)            │
+│ Requests per day → per sec . divide by 100K                  │
+│                                                              │
+│ Quick trick: 1M requests/day ≈ 12 requests/second            │
+│              10M req/day ≈ 120 req/sec                        │
+│              100M req/day ≈ 1,200 req/sec                     │
+└──────────────────────────────────────────────────────────────┘
+```
+
+### Estimation Tips
+1. **Round aggressively.** Use powers of 10. Nobody cares if its 86,400 or 100,000 seconds in a day — just use 100K for quick math.
+2. **State your assumptions.** "I'll assume each user makes 10 requests per day on average." Interviewers want to see your thinking, not exact numbers.
+3. **Work from the top down.** Start with total users → daily active users → requests per day → requests per second → storage per request → total storage.
+4. **Account for peaks.** Average traffic is nice but you need to handle 2-5x spikes. Black Friday, viral content, etc.
+5. **Show your work.** Write it down. The calculation itself is more important than the result.
+
+### Example: Estimate storage for a URL shortener
