@@ -278,3 +278,28 @@ No "best" pattern exists — it depends on your team size, scale requirements, a
 - [Microservices](https://medium.com/hashmapinc/the-what-why-and-how-of-a-microservices-architecture-4179579423a9) — each service owns its data and logic. .NET tooling is actually pretty great here: .NET Aspire for orchestration, Docker + K8s for deployment, MassTransit/NServiceBus for messaging, YARP for gateway. **But seriously** — start with a modular monolith. Extract microservices only when you have a real reason. Ive seen too many teams go microservices-first and regret it.
 - [Serverless](https://blog.algomaster.io/p/2edeb23b-cfa5-4b24-845e-3f6f7a39d162) — code runs in response to events, no server management. In .NET: Azure Functions (C#), AWS Lambda (.NET runtime), Azure Durable Functions for stateful workflows. Great for event processing, scheduled jobs, and low-traffic APIs where you dont want to pay for idle servers.
 - [Event-Driven](https://www.confluent.io/learn/event-driven-architecture/) — services communicate by publishing and reacting to events. In .NET: MassTransit + RabbitMQ/Azure Service Bus, Wolverine (the new kid on the block, really good), EventStoreDB for event sourcing. This is the core pattern for CQRS implementations.
+- [Peer-to-Peer](https://www.spiceworks.com/tech/networking/articles/what-is-peer-to-peer/) — nodes are both clients and servers. Used in file sharing, blockchain, real-time collab. In .NET: SignalR for real-time P2P, Orleans for virtual actor model.
+- **Modular Monolith** — the architecture pattern I recommend most teams start with. Its a single deployable unit, but internally its organized into well-defined modules with clear boundaries. When a module needs to become its own service, you extract it. Way easier than going microservices from day 1. In .NET: use separate class library projects per module, communicate via MediatR or in-process events, and enforce boundaries with `internal` access modifiers.
+- **CQRS (Command Query Responsibility Segregation)** — separate your read model from your write model. Writes go through commands (which validate, apply business rules, persist). Reads go through queries (which can be optimized separately, maybe with denormalized views or a read-only replica). In .NET: MediatR for in-process CQRS, MassTransit for distributed. Pairs naturally with event sourcing. Dont use CQRS everywhere though — its overengineering for simple CRUD.
+- **Event Sourcing** — instead of storing current state, store the sequence of events that led to current state. Your "database" is an append-only event log. Current state is derived by replaying events. Powerful for audit trails, temporal queries, and debugging. In .NET: EventStoreDB, Marten (PostgreSQL-based), or roll your own with EF Core. Warning: adds significant complexity. Only use it when you actually need the event history.
+- **Hexagonal Architecture (Ports & Adapters)** — your business logic is at the center, completely independent of infrastructure. Database, HTTP, messaging — all just "adapters" plugged into "ports". Makes testing easy and infrastructure swappable. In .NET: define interfaces (ports) in your Domain/Application layer, implement them (adapters) in Infrastructure. This is essentially what Clean Architecture popularized.
+
+---
+
+## 🔮 Design Patterns for Distributed Systems
+
+Learn these once and you'll have a toolbox for solving most distributed systems problems — both in interviews and production.
+
+### Saga Pattern
+When you need a "transaction" that spans multiple services but cant use a distributed transaction (and you cant — they dont scale). Instead, each service does its local transaction and publishes an event. If something fails, you publish compensating events to undo previous steps.
+
+Two types:
+- **Choreography:** services listen for events and react. Simple but hard to track the overall flow.
+- **Orchestration:** a central "saga orchestrator" tells each service what to do. Easier to understand and debug.
+
+**In .NET:** MassTransit has built-in saga support with state machines. NServiceBus calls them "sagas" too. For orchestration, Azure Durable Functions is surprisngly good.
+
+### Outbox Pattern
+The problem: you need to save to the database AND publish a message, but doing both atomically is impossible (database transaction doesnt cover the message broker). If the app crashes between the two, you lose the message.
+
+Solution: save the message TO the database (in an "outbox" table) as part of the same transaction. A background process reads the outbox and publishes to the message broker.
