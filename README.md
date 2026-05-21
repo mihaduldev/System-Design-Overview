@@ -1108,3 +1108,23 @@ The foundational papers that invented modern distributed systems. Dense but rewa
 ## 📋 Quick Reference Cheat Sheets
 
 Quick-reference tables for interview prep and design sessions. Bookmark this section.
+
+### HTTP Status Codes You Should Know
+```
+200 OK              — success
+201 Created         — resource created (POST)
+204 No Content      — success, nothing to return (DELETE)
+301 Moved Permanently — permanent redirect (SEO)
+304 Not Modified    — use cached version
+400 Bad Request     — client sent invalid data
+401 Unauthorized    — not authenticated (need to login)
+403 Forbidden       — authenticated but not authorized
+404 Not Found       — resource doesnt exist
+409 Conflict        — request conflicts with current state
+422 Unprocessable   — validation error (use this for business rules)
+429 Too Many Reqs   — rate limited
+500 Internal Error  — server broke (never expose details!)
+502 Bad Gateway     — reverse proxy couldnt reach backend
+503 Service Unavail — server overloaded or maintenance
+504 Gateway Timeout — backend took too long to respond
+```
