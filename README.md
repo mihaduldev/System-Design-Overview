@@ -938,3 +938,63 @@ Practice these. Start with easy ones and work your way up. For each problem try 
 - [Design Reddit](https://www.youtube.com/watch?v=KYExYE_9nIY)
 - [Design Netflix](https://www.youtube.com/watch?v=psQzyFfsUGU)
 - [Design Youtube](https://www.youtube.com/watch?v=jPKTo1iGQiE)
+- [Design Google Search](https://www.youtube.com/watch?v=CeGtqouT8eA)
+- [Design E-commerce Store like Amazon](https://www.youtube.com/watch?v=EpASu_1dUdE)
+- [Design TikTok](https://www.youtube.com/watch?v=Z-0g_aJL5Fw)
+- [Design Shopify](https://www.youtube.com/watch?v=lEL4F_0J3l8)
+- [Design Airbnb](https://www.youtube.com/watch?v=YyOXt2MEkv4)
+- [Design Rate Limiter](https://www.youtube.com/watch?v=mhUQe4BKZXs)
+- [Design Distributed Message Queue like Kafka](https://www.youtube.com/watch?v=iJLL-KPqBpM)
+- [Design Flight Booking System](https://www.youtube.com/watch?v=qsGcfVGvFSs)
+- [Design Online Code Editor](https://www.youtube.com/watch?v=07jkn4jUtso)
+- [Design an Analytics Platform (Metrics & Logging)](https://www.youtube.com/watch?v=kIcq1_pBQSY)
+- [Design Payment System](https://www.youtube.com/watch?v=olfaBgJrUBI)
+- [Design a Digital Wallet](https://www.youtube.com/watch?v=4ijjIUeq6hE)
+
+### Hard
+- [Design Location Based Service like Yelp](https://www.youtube.com/watch?v=M4lR_Va97cQ)
+- [Design Uber](https://www.youtube.com/watch?v=umWABit-wbk)
+- [Design Food Delivery App like Doordash](https://www.youtube.com/watch?v=iRhSAR3ldTw)
+- [Design Google Docs](https://www.youtube.com/watch?v=2auwirNBvGg)
+- [Design Google Maps](https://www.youtube.com/watch?v=jk3yvVfNvds)
+- [Design Zoom](https://www.youtube.com/watch?v=G32ThJakeHk)
+- [Design File Sharing System like Dropbox](https://www.youtube.com/watch?v=U0xTu6E2CT8)
+- [Design Ticket Booking System like BookMyShow](https://www.youtube.com/watch?v=lBAwJgoO3Ek)
+- [Design Distributed Web Crawler](https://www.youtube.com/watch?v=BKZxZwUgL3Y)
+- [Design Code Deployment System](https://www.youtube.com/watch?v=q0KGYwNbf-0)
+- [Design Distributed Cloud Storage like S3](https://www.youtube.com/watch?v=UmWtcgC96X8)
+- [Design Distributed Locking Service](https://www.youtube.com/watch?v=v7x75aN9liM)
+
+---
+
+## 🏢 Real-World Architecture Case Studies
+
+Real architectures from companies operating at massive scale. Each case study maps to common interview problems.
+
+### How Netflix Works (simplified)
+- Client → CDN (Open Connect) for video streaming
+- Client → API Gateway (Zuul) → microservices for browse, search, recommendations
+- Microservices communicate via async messaging (Kafka)
+- Data: Cassandra for user data (AP, eventual consistency), MySQL for billing (CP, strong consistency)
+- Caching: EVCache (memcached-based) for hot data
+- Chaos Monkey randomly kills instances to test resilience
+- **Lesson:** different data stores for different needs, async communication everywhere, test failure constantly
+
+### How Uber Handles Location (simplified)
+- Riders and drivers send GPS updates every few seconds
+- Location data goes to a geospatial index (modified Google S2 cells)
+- Matching: find available drivers near the rider using geohash queries
+- ETA calculation: precomputed routing graphs + real-time traffic data
+- All communication is async — the "requesting a ride" flow goes through a state machine saga
+- **Lesson:** geospatial indexing is crucial, real-time systems need smart data structures (not just SQL queries)
+
+### How WhatsApp Scales Messaging
+- Each user maintains a persistent connection (WebSocket/MQTT)
+- Messages stored temporarily until delivered, then deleted (not stored forever)
+- Erlang/BEAM VM for massive concurrent connections (~2M connections per server)
+- Messages are end-to-end encrypted — server cant read them
+- **Lesson:** connection management at scale is a real problem, temporary storage reduces costs, encryption adds complexity but is non-negotiable for messaging
+
+### How Stripe Processes Payments
+- Idempotency keys on every request (prevents double charges)
+- Request lifecycle: validate → authorize → capture → settle
