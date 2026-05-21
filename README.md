@@ -543,3 +543,38 @@ No "right answer" exists in system design — only tradeoffs you can articulate.
 5. **Show your work.** Write it down. The calculation itself is more important than the result.
 
 ### Example: Estimate storage for a URL shortener
+- 100M new URLs per month
+- Each URL: ~100 bytes (short URL) + ~500 bytes (long URL + metadata) = ~600 bytes
+- Monthly storage: 100M × 600 bytes = 60 GB/month
+- 5 year storage: 60 GB × 60 months = 3.6 TB
+- With replication (3x): ~10.8 TB → round to ~12 TB
+
+See? Not that scary. Practice a few of these and you'll get fast at it.
+
+---
+
+## 🎯 System Design Interview Tips & Tricks
+
+Having been on both sides of the interview table, here's what actually separates pass from fail.
+
+### The Framework (use this for every problem)
+
+**Step 1: Clarify Requirements (3-5 mins)**
+Dont jump into designing. Ask questions first:
+- What are the core features? (dont design everything, just the important stuff)
+- What scale are we designing for? (100 users or 100M users?)
+- What are the non-functional requirements? (latency, availability, consistency)
+- Any constraints? (budget, existing tech stack, timeline)
+
+**Step 2: Estimate Scale (3-5 mins)**
+Back of envelope math. How many users, requests per second, storage needed. This informs whether you need sharding, caching, CDN, etc.
+
+**Step 3: High-Level Design (10-15 mins)**
+Draw the big boxes: client, load balancer, API servers, database, cache, message queue. Explain the data flow. Keep it simple first.
+
+**Step 4: Deep Dive (10-15 mins)**
+The interviewer will pick a component to dig into. Be ready to go deep on:
+- Database schema design
+- API endpoint design
+- How caching works
+- How you handle failure scenarios
