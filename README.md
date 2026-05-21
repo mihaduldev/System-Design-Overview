@@ -178,3 +178,23 @@ Why does this matter? Because in distributed systems, messages get delivered mor
 ## 🌐 Networking Fundamentals
 
 Every request from your Blazor frontend to your ASP.NET Core API traverses these layers. When something breaks, knowing where to look saves hours of debugging.
+
+- [OSI Model](https://algomaster.io/learn/system-design/osi) — the 7-layer model. Your C# code lives at Layer 7 (Application). Kestrel handles layers 4-7. Cloud load balancers can operate at Layer 4 (TCP, faster) or Layer 7 (HTTP, smarter routing).
+- [IP Addresses](https://algomaster.io/learn/system-design/ip-address) — IPv4 (32-bit) and IPv6 (128-bit). In .NET use `System.Net.IPAddress` for parsing. Azure VNets use CIDR notation for subnets.
+- [DNS](https://blog.algomaster.io/p/how-dns-actually-works) — translates domain names to IPs. Heres a gotcha: `HttpClient` in ASP.NET Core caches DNS by default. If your backend IPs change (common with cloud deployments), set `SocketsHttpHandler.PooledConnectionLifetime` to control refresh. Learned this one the hard way.
+- [Proxy vs Reverse Proxy](https://blog.algomaster.io/p/proxy-vs-reverse-proxy-explained) — forward proxy sits infront of clients (VPN, content filtering). Reverse proxy sits infront of servers (load balancing, SSL termination). YARP is Microsoft's reverse proxy for .NET — really performant and easy to configure.
+- [HTTP/HTTPS](https://algomaster.io/learn/system-design/http-https) — Kestrel defaults to HTTP/2 since .NET 6. HTTP/3 (QUIC) available in .NET 7+. TLS can be handled by Kestrel directly or offloaded to Azure Application Gateway.
+- [TCP vs UDP](https://algomaster.io/learn/system-design/tcp-vs-udp) — TCP for reliable ordered delivery (HTTP, database connections). UDP for speed when you can tolerate some loss (DNS, video streaming, game servers). .NET has `TcpClient`/`TcpListener` and `UdpClient` in `System.Net.Sockets`.
+- [Load Balancing](https://blog.algomaster.io/p/load-balancing-algorithms-explained-with-code) — distributing traffic across servers. I've implemented [5 different algorithms in C#](implementations/csharp/LoadBalancingAlgorithms/) in this repo with detailed explanations for each one.
+- [Checksums](https://algomaster.io/learn/system-design/checksums) — verifying data integrity. .NET has `System.IO.Hashing` (XxHash, CRC32) and `System.Security.Cryptography` (SHA256, MD5).
+
+---
+
+## 🔌 API Fundamentals
+
+Bad API design haunts you for years — once clients depend on it, changing it is painful. Get these fundamentals right from the start.
+
+- [What is an API](https://algomaster.io/learn/system-design/what-is-an-api) — the contract between systems. In .NET you've got options: Minimal APIs (lightweight), Controllers (traditional), gRPC services (high performance internal).
+- [API Gateway](https://blog.algomaster.io/p/what-is-an-api-gateway) — single entry point that handles routing, auth, rate limiting, aggregation. In .NET: YARP (my favorite, super flexible), Ocelot (popular but less maintained), Azure API Management (fully managed), or honestly just custom ASP.NET Core middleware for simpler cases.
+- [REST vs GraphQL](https://blog.algomaster.io/p/rest-vs-graphql) — REST is resource-based with multiple endpoints. GraphQL is one endpoint where the client specifies exactly what data it wants. For .NET: ASP.NET Core Web API for REST, Hot Chocolate or GraphQL.NET for GraphQL. Most teams should just use REST unless they have a really good reason for GraphQL.
+- [WebSockets](https://blog.algomaster.io/p/websockets) — full-duplex communication over a single TCP connection. In .NET, just use SignalR — it handles WebSockets with automatic fallbacks. For massive scale theres Azure SignalR Service. Only use raw `System.Net.WebSockets` if you really need a custom protocol.
