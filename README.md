@@ -318,3 +318,23 @@ Deploy a helper process alongside your main service that handles cross-cutting c
 
 ### Ambassador Pattern
 Similar to sidecar but specifically for handling outbound connections. The ambassador acts as a proxy between your service and external services, handling retry logic, circuit breaking, and monitoring.
+
+**In .NET:** You could argue that Polly + `IHttpClientFactory` IS the ambassador pattern, just built into your process instead of a sidecar.
+
+### Bulkhead Pattern
+Isolate components so that failure in one doesn't take down others. Named after the watertight compartments in ships — if one compartment floods, the ship doesnt sink.
+
+**In .NET:** Use Polly's `BulkheadPolicy` to limit concurrent calls to a downstream service. Separate thread pools for different dependencies. In Kubernetes: resource limits per container. In Azure: separate App Service plans for critical vs non-critical services.
+
+### Competing Consumers Pattern
+Multiple consumers reading from the same queue, each processing different messages. This is how you scale message processing horizontally. The queue ensures each message goes to exactly one consumer.
+
+**In .NET:** This is the default behavior when multiple instances of your MassTransit/NServiceBus consumer are running. Azure Service Bus and RabbitMQ both support this natively.
+
+### Retry with Exponential Backoff
+When a call fails, retry it — but wait progressively longer between retries (1s, 2s, 4s, 8s...) with some randomness (jitter) to prevent thundering herd. Simple but critical.
+
+**In .NET:** Polly's `RetryStrategy` with `BackoffType.Exponential` and `UseJitter = true`. Always add jitter. Without jitter, all your retrying clients hit the recovering server at the same time.
+
+---
+
